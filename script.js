@@ -115,9 +115,36 @@ const handleHover = function (e) {
     logo.style.opacity = this;
   }
 };
-nav.addEventListener('mouseover', handleHover.bind('0.5'));
 
-nav.addEventListener('mouseout', handleHover.bind('1'));
+// passing "argument" into handler
+// nav.addEventListener('mouseover', handleHover.bind('0.5'));
+// nav.addEventListener('mouseout', handleHover.bind('1'));
+
+// // Sticky navigation
+// const initialCoords = section1.getBoundingClientRect();
+
+// window.addEventListener('scroll', function () {
+//   if (this.window.scrollY > initialCoords.top) nav.classList.add('sticky');
+//   else nav.classList.remove('sticky');
+// });
+
+const header = document.querySelector('.header');
+const navHeight = nav.getBoundingClientRect().height;
+
+const stickyNav = function (entries) {
+  const [entry] = entries;
+
+  if (!entry.isIntersecting) nav.classList.add('sticky');
+  else nav.classList.remove('sticky');
+};
+
+const headerObsever = new IntersectionObserver(stickyNav, {
+  root: null,
+  threshold: 0,
+  rootMargin: `-${navHeight}px`,
+});
+
+headerObsever.observe(header);
 ///////////////////////////////////////////////
 ////////////////////////////////////////////////
 /*
